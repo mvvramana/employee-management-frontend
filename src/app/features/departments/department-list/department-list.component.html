@@ -1,0 +1,87 @@
+<div class="container-fluid">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-semibold mb-1">Departments</h3>
+      <p class="text-secondary mb-0">Manage organization departments</p>
+    </div>
+
+    <a routerLink="/departments/new" class="btn btn-primary">
+      + Add Department
+    </a>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div class="card border-0 shadow-sm">
+
+    <div class="card-body">
+
+      <div *ngIf="loading" class="text-center py-4">
+        <div class="spinner-border text-primary"></div>
+        <p class="mt-2 text-secondary">Loading departments...</p>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loading">
+
+        <table class="table table-hover align-middle">
+
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Department Name</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let department of departments">
+              <td>{{ department.id }}</td>
+
+              <td class="fw-semibold">
+                {{ department.name }}
+              </td>
+
+              <td>{{ department.description || '-' }}</td>
+
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="department.status ? 'text-bg-success' : 'text-bg-secondary'">
+                  {{ department.status ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+
+              <td class="text-end">
+                <a
+                  [routerLink]="['/departments/edit', department.id]"
+                  class="btn btn-sm btn-outline-primary me-2">
+                  Edit
+                </a>
+
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="deleteDepartment(department.id)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="departments.length === 0">
+              <td colspan="5" class="text-center text-secondary py-4">
+                No departments found.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+</div>

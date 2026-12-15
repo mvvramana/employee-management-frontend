@@ -1,0 +1,78 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="page-title">Designations</h3>
+      <p class="page-subtitle">Manage employee designations</p>
+    </div>
+
+    <button class="btn btn-primary" routerLink="/designations/new">
+      <i class="bi bi-plus-lg me-2"></i>
+      Add Designation
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="text-muted mt-2">Loading designations...</p>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loading">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Designation Name</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let designation of designations">
+              <td>{{ designation.id }}</td>
+              <td class="fw-semibold">{{ designation.name }}</td>
+              <td>{{ designation.description || '-' }}</td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [ngClass]="designation.status ? 'active' : 'inactive'">
+                  {{ designation.status ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+
+              <td class="text-end">
+                <a
+                  [routerLink]="['/designations/edit', designation.id]"
+                  class="btn btn-sm btn-outline-primary me-2">
+                  Edit
+                </a>
+
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="deleteDesignation(designation.id)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="designations.length === 0">
+              <td colspan="5" class="text-center py-5 text-muted">
+                No designations found.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>

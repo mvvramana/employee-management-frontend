@@ -1,0 +1,185 @@
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+/* Page Layout */
+.container-fluid {
+  max-width: 1200px;
+  padding: 28px 32px;
+}
+
+/* Page Header */
+h3 {
+  font-size: 22px !important;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  color: #172033;
+}
+
+.text-muted {
+  font-size: 13px;
+  color: #64748b !important;
+}
+
+.btn-outline-secondary {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: 1px solid #dbe2ea;
+  color: #475569;
+  background: #ffffff;
+  border-radius: 7px;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-secondary:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* Form Card */
+.card {
+  max-width: 760px;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04) !important;
+}
+
+.card-body {
+  padding: 30px !important;
+}
+
+/* Labels */
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Inputs */
+.form-control {
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 13px !important;
+  font-weight: 400;
+  color: #334155;
+  border: 1px solid #d7dee8;
+  border-radius: 7px;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control::placeholder {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.form-control:focus {
+  border-color: #647fda;
+  box-shadow: 0 0 0 3px rgba(79, 107, 196, 0.10);
+  outline: none;
+}
+
+textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Validation */
+.text-danger {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* Active Switch */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-check-input {
+  width: 34px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: #4f6bc4;
+  border-color: #4f6bc4;
+}
+
+.form-check-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn-primary {
+  min-height: 40px;
+  padding: 9px 19px;
+  border: 1px solid #405fc0;
+  border-radius: 7px;
+  background: #405fc0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #324fa9;
+  border-color: #324fa9;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-light {
+  min-height: 40px;
+  padding: 9px 19px;
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn-light:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* Error Message */
+.alert {
+  font-size: 13px;
+  border-radius: 7px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 20px 14px;
+  }
+
+  .card-body {
+    padding: 20px !important;
+  }
+
+  h3 {
+    font-size: 19px !important;
+  }
+}

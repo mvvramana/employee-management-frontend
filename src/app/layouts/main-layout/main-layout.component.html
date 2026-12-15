@@ -1,1 +1,60 @@
-<p>main-layout works!</p>
+<div class="app-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <h2>EMS</h2>
+      <span>Employee Management</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a routerLink="/dashboard" routerLinkActive="active">
+        Dashboard
+      </a>
+
+      <a routerLink="/employees" routerLinkActive="active">
+        Employees
+      </a>
+
+      <a routerLink="/departments" routerLinkActive="active">
+        Departments
+      </a>
+
+      <a routerLink="/designations" routerLinkActive="active">
+        Designations
+      </a>
+
+      <a routerLink="/users" routerLinkActive="active"
+         *ngIf="authService.hasRole('SUPER_ADMIN')">
+        User Management
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="logout()">Logout</button>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="top-header">
+      <h3>Employee Management System</h3>
+
+      <div class="profile-info">
+        <span>{{ username }}</span>
+        <small>{{ roles.join(', ') }}</small>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>
