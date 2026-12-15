@@ -1,1 +1,111 @@
-<p>employee-list works!</p>
+<div class="container-fluid employee-page">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="page-title">Employees</h3>
+      <p class="page-subtitle">Manage employee information and records</p>
+    </div>
+
+    <button class="btn btn-primary" routerLink="/employees/new">
+      <i class="bi bi-plus-lg me-2"></i>
+      Add Employee
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div class="card border-0 shadow-sm">
+
+    <div class="card-body border-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-5">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="searchText"
+              placeholder="Search by name, code, email or department">
+          </div>
+        </div>
+
+        <div class="col-md-7 text-md-end mt-3 mt-md-0">
+          <span class="employee-count">
+            Total Employees: {{ filteredEmployees.length }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="text-muted mt-2">Loading employees...</p>
+    </div>
+
+    <div class="table-responsive" *ngIf="!loading">
+      <table class="table align-middle mb-0">
+
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Employee Code</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Joining Date</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let employee of filteredEmployees">
+
+            <td>
+              <div class="employee-name">
+                {{ employee.firstName }} {{ employee.lastName }}
+              </div>
+            </td>
+
+            <td>{{ employee.employeeCode }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.departmentName }}</td>
+            <td>{{ employee.designationName }}</td>
+            <td>{{ employee.joiningDate | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              <span class="status-badge">
+                {{ employee.status }}
+              </span>
+            </td>
+
+            <td class="text-end text-nowrap">
+              <a
+                [routerLink]="['/employees/edit', employee.id]"
+                class="btn btn-sm btn-outline-primary me-2">
+                Edit
+              </a>
+
+              <button
+                class="btn btn-sm btn-outline-danger"
+                (click)="deleteEmployee(employee.id)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredEmployees.length === 0">
+            <td colspan="8" class="text-center py-5 text-muted">
+              No employees found.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

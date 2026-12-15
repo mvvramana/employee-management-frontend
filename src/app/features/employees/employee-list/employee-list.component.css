@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.employee-page {
+  max-width: 1500px;
+  padding: 28px 32px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 650;
+  color: #172033;
+  margin-bottom: 5px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+.card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.card-body {
+  padding: 18px 20px;
+}
+
+.search-box {
+  position: relative;
+  max-width: 420px;
+}
+
+.search-box i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.search-box .form-control {
+  height: 40px;
+  padding-left: 38px;
+  font-size: 13px;
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+}
+
+.search-box .form-control:focus {
+  border-color: #647fda;
+  box-shadow: 0 0 0 3px rgba(79, 107, 196, 0.10);
+}
+
+.employee-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.table thead th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  padding: 15px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 15px 16px;
+  font-size: 12px;
+  color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: #fafbff;
+}
+
+.employee-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.btn {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.btn-primary {
+  background: #405fc0;
+  border-color: #405fc0;
+}
+
+.btn-primary:hover {
+  background: #324fa9;
+  border-color: #324fa9;
+}
+
+@media (max-width: 768px) {
+  .employee-page {
+    padding: 20px 14px;
+  }
+
+  .page-title {
+    font-size: 19px;
+  }
+}
