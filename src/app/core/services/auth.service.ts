@@ -3,7 +3,7 @@ import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { AuthRequest, ApiResponse, AuthResponse, ForgotPasswordRequest } from '../models/auth.model';
+import { AuthRequest, ApiResponse, AuthResponse, ForgotPasswordRequest, ResetPasswordRequest } from '../models/auth.model';
 
 
 @Injectable({
@@ -64,6 +64,15 @@ export class AuthService {
   forgotPassword(request: ForgotPasswordRequest): Observable<ApiResponse<null>> {
     return this.http.post<ApiResponse<null>>(
       `${this.apiUrl}/forgot-password`,
+      request
+    );
+  }
+
+  resetPassword(
+    request: ResetPasswordRequest
+  ): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(
+      `${this.apiUrl}/reset-password`,
       request
     );
   }
