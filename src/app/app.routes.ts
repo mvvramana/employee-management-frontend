@@ -19,6 +19,7 @@ import { UserFormComponent } from './features/users/user-form/user-form.componen
 
 import { authGuard } from './core/guards/auth.guard';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
+import { ChangePasswordComponent } from './features/auth/change-password/change-password.component';
 
 export const routes: Routes = [
     { path: 'login', component: LoginComponent },
@@ -47,7 +48,9 @@ export const routes: Routes = [
             { path: 'users', component: UserListComponent },
             { path: 'users/new', component: UserFormComponent },
 
-            { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+            { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+
+            { path: 'change-password', component: ChangePasswordComponent }
         ]
     },
 
