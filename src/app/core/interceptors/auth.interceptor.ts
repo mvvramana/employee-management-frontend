@@ -6,7 +6,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const authService = inject(AuthService);
   const token = authService.getToken();
-  console.log("JWT Interceptor: Retrieved Token:", token);
+  //console.log("JWT Interceptor: Retrieved Token:", token);
 
   if (token) {
     const authReq = req.clone({

@@ -1,3 +1,4 @@
+
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -5,6 +6,8 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
 import { DesignationService } from '../../../core/services/designation.service';
 import { DesignationRequest } from '../../../core/models/designation.model';
+import { DepartmentService } from '../../../core/services/department.service';
+import { Department } from '../../../core/models/department.model';
 import { LoggerService } from '../../../core/services/logger.service';
 
 @Component({
@@ -21,20 +24,26 @@ export class DesignationFormComponent implements OnInit {
   loading = false;
   errorMessage = '';
 
+  departments: Department[] = [];
+
   designation: DesignationRequest = {
     name: '',
     description: '',
-    status: true
+    status: true,
+    departmentId: 0
   };
 
   constructor(
     private designationService: DesignationService,
+    private departmentService: DepartmentService,
     private route: ActivatedRoute,
     private router: Router,
     private logger: LoggerService
   ) {}
 
   ngOnInit(): void {
+    this.loadDepartments();
+
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
@@ -44,25 +53,53 @@ export class DesignationFormComponent implements OnInit {
     }
   }
 
+  loadDepartments(): void {
+
+    this.departmentService.getAllDepartments().subscribe({
+      next: (response) => {
+
+        if (response.success && response.data) {
+          this.departments = response.data.filter(
+            department => department.status
+          );
+        }
+
+      },
+      error: (error) => {
+        this.logger.error('Department loading failed', {
+          status: error.status,
+          message: error.error?.message
+        });
+      }
+    });
+  }
+
   loadDesignation(id: number): void {
+
     this.loading = true;
 
     this.designationService.getDesignationById(id).subscribe({
       next: (response) => {
+
         this.loading = false;
 
         if (response.success && response.data) {
+
           this.designation = {
             name: response.data.name,
             description: response.data.description,
-            status: response.data.status
+            status: response.data.status,
+            departmentId: response.data.departmentId
           };
+
         } else {
           this.errorMessage = response.message;
         }
       },
       error: (error) => {
+
         this.loading = false;
+
         this.errorMessage =
           error.error?.message || 'Unable to load designation';
 
@@ -75,6 +112,7 @@ export class DesignationFormComponent implements OnInit {
   }
 
   onSubmit(): void {
+
     if (this.loading) return;
 
     this.errorMessage = '';
@@ -83,7 +121,8 @@ export class DesignationFormComponent implements OnInit {
     const request: DesignationRequest = {
       name: this.designation.name.trim(),
       description: this.designation.description.trim(),
-      status: this.designation.status
+      status: this.designation.status,
+      departmentId: this.designation.departmentId
     };
 
     const request$ = this.isEditMode && this.designationId !== null
@@ -92,9 +131,11 @@ export class DesignationFormComponent implements OnInit {
 
     request$.subscribe({
       next: (response) => {
+
         this.loading = false;
 
         if (response.success) {
+
           this.logger.info(
             this.isEditMode
               ? 'Designation updated successfully'
@@ -102,12 +143,15 @@ export class DesignationFormComponent implements OnInit {
           );
 
           this.router.navigate(['/designations']);
+
         } else {
           this.errorMessage = response.message;
         }
       },
       error: (error) => {
+
         this.loading = false;
+
         this.errorMessage =
           error.error?.message || 'Unable to save designation';
 

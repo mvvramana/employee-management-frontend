@@ -25,6 +25,38 @@
 
       <form #designationForm="ngForm" (ngSubmit)="onSubmit()">
 
+        <!-- Department -->
+        <div class="mb-4">
+          <label for="departmentId" class="form-label">
+            Department *
+          </label>
+
+          <select
+            id="departmentId"
+            class="form-select"
+            name="departmentId"
+            [(ngModel)]="designation.departmentId"
+            required
+            #departmentId="ngModel">
+
+            <option [ngValue]="0" disabled>Select Department</option>
+
+            <option
+              *ngFor="let department of departments"
+              [ngValue]="department.id">
+              {{ department.name }}
+            </option>
+
+          </select>
+
+          <small
+            class="text-danger"
+            *ngIf="departmentId.invalid && departmentId.touched">
+            Please select a department.
+          </small>
+        </div>
+
+        <!-- Designation Name -->
         <div class="mb-4">
           <label class="form-label">Designation Name *</label>
 
@@ -45,6 +77,7 @@
           </small>
         </div>
 
+        <!-- Description -->
         <div class="mb-4">
           <label class="form-label">Description</label>
 
@@ -57,6 +90,7 @@
           </textarea>
         </div>
 
+        <!-- Status -->
         <div class="form-check form-switch mb-4">
           <input
             class="form-check-input"
@@ -72,11 +106,12 @@
           </label>
         </div>
 
+        <!-- Buttons -->
         <div class="d-flex gap-2">
           <button
             type="submit"
             class="btn btn-primary"
-            [disabled]="designationForm.invalid || loading">
+            [disabled]="designationForm.invalid || loading || designation.departmentId === 0">
 
             {{ loading ? 'Saving...' : (isEditMode ? 'Update Designation' : 'Save Designation') }}
           </button>

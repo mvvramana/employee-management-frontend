@@ -1,1 +1,203 @@
-<p>employee-form works!</p>
+
+<div class="container-fluid employee-form-page">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="page-title">
+                {{ isEditMode ? 'Edit Employee' : 'Add Employee' }}
+            </h3>
+            <p class="page-subtitle">
+                {{ isEditMode ? 'Update employee information' : 'Enter employee information to create a new record' }}
+            </p>
+        </div>
+
+        <button type="button" class="btn btn-outline-secondary" routerLink="/employees">
+            Back
+        </button>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+    </div>
+
+    <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="text-muted mt-2">Loading employee details...</p>
+    </div>
+
+    <div class="card border-0 shadow-sm" *ngIf="!loading">
+        <div class="card-body">
+
+            <form #employeeForm="ngForm" (ngSubmit)="onSubmit()">
+
+                <div class="form-section-title">Personal Information</div>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Employee Code *</label>
+                        <input type="text" class="form-control" name="employeeCode"
+                            [(ngModel)]="employee.employeeCode"
+                            required maxlength="30"
+                            placeholder="Enter employee code"
+                            #employeeCode="ngModel">
+
+                        <small class="text-danger" *ngIf="employeeCode.invalid && employeeCode.touched">
+                            Employee code is required.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" name="email"
+                            [(ngModel)]="employee.email"
+                            required email maxlength="150"
+                            placeholder="example@company.com"
+                            #email="ngModel">
+
+                        <small class="text-danger" *ngIf="email.invalid && email.touched">
+                            Enter a valid email address.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">First Name *</label>
+                        <input type="text" class="form-control" name="firstName"
+                            [(ngModel)]="employee.firstName"
+                            required maxlength="100"
+                            placeholder="Enter first name"
+                            #firstName="ngModel">
+
+                        <small class="text-danger" *ngIf="firstName.invalid && firstName.touched">
+                            First name is required.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" name="lastName"
+                            [(ngModel)]="employee.lastName"
+                            maxlength="100"
+                            placeholder="Enter last name">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" name="phone"
+                            [(ngModel)]="employee.phone"
+                            maxlength="20"
+                            placeholder="Enter phone number">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Joining Date *</label>
+                        <input type="date" class="form-control" name="joiningDate"
+                            [(ngModel)]="employee.joiningDate"
+                            required #joiningDate="ngModel">
+
+                        <small class="text-danger" *ngIf="joiningDate.invalid && joiningDate.touched">
+                            Joining date is required.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="form-section-title">Employment Information</div>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Department *</label>
+
+                        <select class="form-select"
+                            name="departmentId"
+                            [(ngModel)]="employee.departmentId"
+                            (ngModelChange)="onDepartmentChange()"
+                            required>
+
+                            <option [ngValue]="0" disabled>
+                                Select department
+                            </option>
+
+                            <option *ngFor="let department of departments"
+                                [ngValue]="department.id">
+                                {{ department.name }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Designation *</label>
+
+                        <select class="form-select"
+                            name="designationId"
+                            [(ngModel)]="employee.designationId"
+                            required
+                            [disabled]="employee.departmentId <= 0 || filteredDesignations.length === 0">
+
+                            <option [ngValue]="0" disabled>
+                                Select designation
+                            </option>
+
+                            <option *ngFor="let designation of filteredDesignations"
+                                [ngValue]="designation.id">
+                                {{ designation.name }}
+                            </option>
+                        </select>
+
+                        <small class="text-muted"
+                            *ngIf="employee.departmentId > 0 && filteredDesignations.length === 0">
+                            No designations available for this department.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Reporting Manager</label>
+
+                        <select class="form-select" name="managerId"
+                            [(ngModel)]="employee.managerId">
+
+                            <option [ngValue]="null">No Manager</option>
+
+                            <option *ngFor="let manager of managers"
+                                [ngValue]="manager.id">
+                                {{ manager.firstName }} {{ manager.lastName }}
+                                ({{ manager.employeeCode }})
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="status" class="form-label">Employee Status</label>
+
+                        <select id="status" name="status" class="form-select"
+                            [(ngModel)]="employee.status" required>
+
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                            <option value="TERMINATED">Terminated</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"
+                        [disabled]="employeeForm.invalid || loading ||
+                        employee.departmentId <= 0 ||
+                        employee.designationId <= 0">
+
+                        {{ loading ? 'Saving...' :
+                        (isEditMode ? 'Update Employee' : 'Save Employee') }}
+                    </button>
+
+                    <button type="button" class="btn btn-light" routerLink="/employees">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

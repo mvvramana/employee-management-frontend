@@ -3,7 +3,8 @@ import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { AuthRequest, ApiResponse, AuthResponse } from '../models/auth.model';
+import { AuthRequest, ApiResponse, AuthResponse, ForgotPasswordRequest } from '../models/auth.model';
+
 
 @Injectable({
   providedIn: 'root'
@@ -58,5 +59,12 @@ export class AuthService {
     localStorage.removeItem('roles');
 
     this.router.navigate(['/login']);
+  }
+
+  forgotPassword(request: ForgotPasswordRequest): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(
+      `${this.apiUrl}/forgot-password`,
+      request
+    );
   }
 }

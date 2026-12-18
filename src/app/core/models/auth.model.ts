@@ -17,3 +17,7 @@ export interface ApiResponse<T> {
   data: T;
   timestamp: string;
 }
+
+export interface ForgotPasswordRequest {
+  email: string;
+}

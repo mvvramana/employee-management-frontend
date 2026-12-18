@@ -12,6 +12,7 @@ export interface Employee {
   designationId: number;
   designationName: string;
   managerId: number | null;
+  
 }
 
 export interface EmployeeRequest {
@@ -24,4 +25,5 @@ export interface EmployeeRequest {
   departmentId: number;
   designationId: number;
   managerId: number | null;
+  status: string;
 }

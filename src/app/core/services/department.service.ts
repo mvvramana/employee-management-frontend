@@ -1,10 +1,12 @@
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { ApiResponse } from '../models/auth.model';
 import { Department, DepartmentRequest } from '../models/department.model';
+import { LoggerService } from './logger.service';
 
 @Injectable({
   providedIn: 'root'
@@ -13,10 +15,19 @@ export class DepartmentService {
 
   private readonly apiUrl = `${environment.apiUrl}/departments`;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private logger: LoggerService
+  ) {}
 
   getAllDepartments(): Observable<ApiResponse<Department[]>> {
-    return this.http.get<ApiResponse<Department[]>>(this.apiUrl);
+    return this.http.get<ApiResponse<Department[]>>(this.apiUrl).pipe(
+      tap(response => {
+        this.logger.info('Departments fetched successfully', {
+          count: response.data?.length
+        });
+      })
+    );
   }
 
   getDepartmentById(id: number): Observable<ApiResponse<Department>> {
@@ -27,7 +38,10 @@ export class DepartmentService {
     return this.http.post<ApiResponse<Department>>(this.apiUrl, request);
   }
 
-  updateDepartment(id: number, request: DepartmentRequest): Observable<ApiResponse<Department>> {
+  updateDepartment(
+    id: number,
+    request: DepartmentRequest
+  ): Observable<ApiResponse<Department>> {
     return this.http.put<ApiResponse<Department>>(`${this.apiUrl}/${id}`, request);
   }
 
